@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Access - PT KING GROUP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+      padding: 15px;
+    }
+    header img {
+      width: 70px;
+      height: 70px;
+      margin-right: 15px;
+    }
+    h1 {
+      color: #FFD700;
+      font-size: 24px;
+    }
+    .login-container, .driver-container {
+      display: none;
+      padding: 20px;
+    }
+    .login-container.active, .driver-container.active {
+      display: block;
+    }
+    form {
+      max-width: 300px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #FFD700;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: orange;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.05);
+    }
+    table, th, td {
+      border: 1px solid white;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: rgba(0,0,0,0.7);
+    }
+    .btn-accept {
+      background: green;
+      padding: 5px 10px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-reject {
+      background: red;
+      padding: 5px 10px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .armada {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .armada img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header dengan Logo -->
+  <header>
+    <!-- Logo pakai src -->
+    <img src="logo.jpeg" alt="Logo PT KING GROUP">
+    <h1>PT KING GROUP DRIVER</h1>
+  </header>
+
+  <!-- LOGIN DRIVER -->
+  <div class="login-container active" id="loginBox">
+    <h2 style="text-align:center;color:#FFD700;">Driver Login</h2>
+    <form onsubmit="return loginDriver(event)">
+      <label for="driverId"></label><input type="text" id="driverId" placeholder="Masukkan ID" required>
+      <label for="driverPass"></label><input type="password" id="driverPass" placeholder="Masukkan Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- DRIVER PANEL -->
+  <div class="driver-container" id="driverBox">
+    <h2 style="text-align:center;">Data Penumpang</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Kota Asal - Tujuan</th>
+          <th>Harga</th>
+          <th>Jumlah Orang</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="dataPenumpang">
+        <!-- Data akan muncul di sini -->
+      </tbody>
+    </table>
+
+    <!-- Armada -->
+    <div class="armada">
+      <h3>Tampilan Armada</h3>
+      <img src="avanza.jpeg" alt="Armada PT KING GROUP">
+    </div>
+  </div>
+
+  <script>
+    // Login data driver
+    const DRIVER_ID = "Bambang";
+    const DRIVER_PASS = "Sby12345";
+
+    function loginDriver(e) {
+      e.preventDefault();
+      let id = document.getElementById("driverId").value;
+      let pass = document.getElementById("driverPass").value;
+
+      if (id === DRIVER_ID && pass === DRIVER_PASS) {
+        document.getElementById("loginBox").classList.remove("active");
+        document.getElementById("driverBox").classList.add("active");
+        loadData();
+      } else {
+        alert("ID atau Password salah!");
+      }
+    }
+
+    // Data dummy dari admin
+    let data = [
+      {
+        nama: "Admin",
+        rute: "Jakarta - Bandung",
+        harga: "Rp250.000",
+        jumlah: 3
+      },
+      {
+        nama: "Admin",
+        rute: "Pekanbaru - Jambi",
+        harga: "Rp250.000",
+        jumlah: 2
+      }
+    ];
+
+    function loadData() {
+      let tbody = document.getElementById("dataPenumpang");
+      tbody.innerHTML = "";
+      data.forEach((d, i) => {
+        let row = `
+          <tr>
+            <td>${i+1}</td>
+            <td>${d.nama}</td>
+            <td>${d.rute}</td>
+            <td>${d.harga}</td>
+            <td>${d.jumlah}</td>
+            <td>
+              <button class="btn-accept" onclick="terima(${i})">Terima</button>
+              <button class="btn-reject" onclick="tolak(${i})">Tolak</button>
+            </td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function terima(i) {
+      alert("Pesanan dari " + data[i].nama + " diterima!");
+    }
+
+    function tolak(i) {
+      alert("Pesanan dari " + data[i].nama + " ditolak!");
+    }
+  </script>
+</body>
+</html>
